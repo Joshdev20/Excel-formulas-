@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Formula Academy | Free Excel Learning Platform</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#f97316',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        excel: '#217346',
+                        excelLight: '#e6f4ea'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .formula-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .feature-icon {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        .excel-icon {
+            background: linear-gradient(135deg, #217346, #10442a);
+        }
+        .interactive-table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .interactive-table th, .interactive-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .interactive-table th {
+            background-color: #e2e8f0;
+            font-weight: 600;
+        }
+        .formula-input {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            font-family: monospace;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .formula-result {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.375rem;
+            padding: 0.5rem;
+            font-family: monospace;
+            margin-top: 0.5rem;
+            min-height: 1.5rem;
+        }
+        .active-tab {
+            border-bottom: 3px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: scale(1.03);
+        }
+        .excel-cell {
+            border: 1px solid #d1d5db;
+            padding: 0.5rem;
+            min-width: 80px;
+            text-align: right;
+            background-color: white;
+        }
+        .excel-cell.active {
+            background-color: #dbeafe;
+            border-color: #2563eb;
+        }
+        .excel-cell.formula {
+            font-family: monospace;
+            text-align: left;
+            color: #2563eb;
+        }
+        .excel-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+            background-color: #e5e7eb;
+            padding: 2px;
+            border-radius: 0.375rem;
+            margin: 1rem 0;
+        }
+        .excel-header {
+            background-color: #f3f4f6;
+            font-weight: bold;
+            text-align: center;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+        }
+        .formula-explanation {
+            background-color: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 0.375rem;
+        }
+        .step-card {
+            background-color: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .step-number {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 28px;
+            height: 28px;
+            background-color: #2563eb;
+            color: white;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        .progress-container {
+            height: 8px;
+            background-color: #e5e7eb;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        .quiz-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            border-color: #2563eb;
+            background-color: #f0f9ff;
+        }
+        .quiz-option.selected {
+            border-color: #2563eb;
+            background-color: #dbeafe;
+        }
+        .quiz-option.correct {
+            border-color: #22c55e;
+            background-color: #f0fdf4;
+        }
+        .quiz-option.incorrect {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="excel-icon w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-gray-900">Excel Formula Academy</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-primary font-medium">Home</a>
+                    <a href="#learn" class="text-gray-600 hover:text-primary font-medium">Learn</a>
+                    <a href="#practice" class="text-gray-600 hover:text-primary font-medium">Practice</a>
+                    <a href="#quiz" class="text-gray-600 hover:text-primary font-medium">Quiz</a>
+                </div>
+                <div class="flex items-center">
+                    <button class="hidden md:block bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg font-medium transition duration-200">
+                        Start Learning
+                    </button>
+                    <button id="mobile-menu-button" class="md:hidden text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-gradient-to-r from-blue-50 to-indigo-50 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        Master <span class="text-excel">Excel Formulas</span> for Free
+                    </h1>
+                    <p class="mt-6 text-lg text-gray-700 max-w-2xl">
+                        Learn all Excel formulas from basic to advanced with interactive examples, step-by-step tutorials, and real-time practice. No cost, no sign-up!
+                    </p>
+                    <div class="mt-8 flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#learn" class="bg-excel hover:bg-[#1a5d38] text-white px-8 py-3 rounded-lg font-medium text-lg transition duration-200 shadow-lg hover:shadow-xl">
+                            Start Learning
+                        </a>
+                        <a href="#practice" class="bg-white hover:bg-gray-100 text-gray-900 px-8 py-3 rounded-lg font-medium text-lg border border-gray-300 transition duration-200">
+                            Practice Now
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="bg-white rounded-2xl shadow-xl p-6 max-w-md w-full">
+                        <div class="bg-gray-200 border-2 border-dashed rounded-xl w-full h-64 overflow-hidden">
+                            <div class="p-4 bg-gray-800 text-white font-mono text-sm">
+                                <div class="flex items-center mb-3">
+                                    <div class="bg-green-500 w-3 h-3 rounded-full mr-2"></div>
+                                    <span>Interactive Excel Practice</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1 mb-2">
+                                    <div class="excel-header">A</div>
+                                    <div class="excel-header">B</div>
+                                    <div class="excel-header">C</div>
+                                    <div class="excel-cell">10</div>
+                                    <div class="excel-cell">20</div>
+                                    <div class="excel-cell formula">=A1+B1</div>
+                                    <div class="excel-cell">15</div>
+                                    <div class="excel-cell">25</div>
+                                    <div class="excel-cell formula">=A2+B2</div>
+                                    <div class="excel-cell">30</div>
+                                    <div class="excel-cell">40</div>
+                                    <div class="excel-cell formula">=SUM(A3:B3)</div>
+                                </div>
+                                <div class="mt-3 text-gray-400 text-xs">
+                                    Click any formula cell to see how it works!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learning Path -->
+    <section id="learn" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">Your Excel Learning Path</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Progress from Excel basics to advanced formulas with our structured learning system</p>
+                
+                <div class="max-w-2xl mx-auto mt-8">
+                    <div class="progress-container">
+                        <div class="progress-bar" id="learning-progress"></div>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>Beginner</span>
+                        <span>Intermediate</span>
+                        <span>Advanced</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Formula Categories -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Math & Trig -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="math">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-calculator text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Math & Trig</h3>
+                    <p class="text-gray-600">Start with essential functions: SUM, AVERAGE, MIN, MAX, ROUND</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-excel text-white text-xs px-2 py-1 rounded mr-2">Beginner</span>
+                        Start Learning
+                    </div>
+                </div>
+                
+                <!-- Lookup & Reference -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="lookup">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-search text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Lookup & Reference</h3>
+                    <p class="text-gray-600">Master VLOOKUP, HLOOKUP, INDEX/MATCH, XLOOKUP</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded mr-2">Intermediate</span>
+                        Start Learning
+                    </div>
+                </div>
+                
+                <!-- Logical -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="logical">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-code-branch text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Logical Functions</h3>
+                    <p class="text-gray-600">Learn IF, AND, OR, NOT, SWITCH for conditional logic</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded mr-2">Intermediate</span>
+                        Start Learning
+                    </div>
+                </div>
+                
+                <!-- Text -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="text">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-font text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Text Functions</h3>
+                    <p class="text-gray-600">CONCATENATE, LEFT, RIGHT, MID, TRIM, SUBSTITUTE</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-orange-500 text-white text-xs px-2 py-1 rounded mr-2">Intermediate</span>
+                        Start Learning
+                    </div>
+                </div>
+                
+                <!-- Date & Time -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="datetime">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-clock text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Date & Time</h3>
+                    <p class="text-gray-600">TODAY, NOW, DATE, TIME, NETWORKDAYS, EDATE</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded mr-2">Advanced</span>
+                        Start Learning
+                    </div>
+                </div>
+                
+                <!-- Statistical -->
+                <div class="category-card bg-white rounded-xl p-6 border border-gray-200 cursor-pointer" data-category="statistical">
+                    <div class="feature-icon w-14 h-14 rounded-lg flex items-center justify-center text-white mb-6">
+                        <i class="fas fa-chart-bar text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Statistical Functions</h3>
+                    <p class="text-gray-600">COUNT, COUNTIF, AVERAGEIFS, STDEV, CORREL</p>
+                    <div class="mt-4 flex items-center text-excel font-medium">
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded mr-2">Advanced</span>
+                        Start Learning
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Detailed Learning Section -->
+            <div id="detailed-learning" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 id="learning-title" class="text-3xl font-bold text-gray-900">Math & Trig Formulas</h2>
+                    <button id="back-to-categories" class="flex items-center text-excel font-medium">
+                        <i class="fas fa-arrow-left mr-2"></i> Back to Categories
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Formula List -->
+                    <div class="lg:col-span-1">
+                        <div id="formula-list" class="space-y-4">
+                            <!-- Formula items will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Formula Details -->
+                    <div class="lg:col-span-2">
+                        <div id="formula-details" class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+                            <h3 id="formula-name" class="text-2xl font-bold text-gray-900 mb-2">SUM Function</h3>
+                            <p id="formula-desc" class="text-gray-700 mb-4">Adds all numbers in a range of cells.</p>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-medium text-gray-900 mb-2">Syntax:</h4>
+                                <code class="bg-gray-800 text-green-400 p-3 rounded-lg block font-mono text-lg" id="formula-syntax">=SUM(number1, [number2], ...)</code>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="font-medium text-gray-900 mb-2">Step-by-Step Explanation:</h4>
+                                <div id="step-by-step" class="space-y-4">
+                                    <!-- Steps will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="formula-explanation">
+                                <h4 class="font-medium text-green-800 mb-2">When to Use This Function:</h4>
+                                <ul id="use-cases" class="list-disc pl-5 text-gray-700 space-y-1">
+                                    <!-- Use cases will be populated here -->
+                                </ul>
+                            </div>
+                            
+                                                        <div class="mt-6">
+                                <h4 class="font-medium text-gray-900 mb-2">Try It Yourself:</h4>
+                                <div class="excel-grid">
+                                    <div class="excel-header">A</div>
+                                    <div class="excel-header">B</div>
+                                    <div class="excel-header">C</div>
+                                    <div class="excel-header">D</div>
+                                    <div class="excel-header">E</div>
+                                    <div class="excel-cell" id="cell-a1">10</div>
+                                    <div class="excel-cell" id="cell-b1">20</div>
+                                    <div class="excel-cell" id="cell-c1">30</div>
+                                    <div class="excel-cell" id="cell-d1">40</div>
+                                    <div class="excel-cell formula" id="cell-e1">=SUM(A1:D1)</div>
+                                    <div class="excel-cell" id="cell-a2">15</div>
+                                    <div class="excel-cell" id="cell-b2">25</div>
+                                    <div class="excel-cell" id="cell-c2">35</div>
+                                    <div class="excel-cell" id="cell-d2">45</div>
+                                    <div class="excel-cell formula" id="cell-e2">=SUM(A2:D2)</div>
+                                    <div class="excel-cell" id="cell-a3">5</div>
+                                    <div class="excel-cell" id="cell-b3">10</div>
+                                    <div class="excel-cell" id="cell-c3">15</div>
+                                    <div class="excel-cell" id="cell-d3">20</div>
+                                    <div class="excel-cell formula" id="cell-e3">=SUM(A3:D3)</div>
+                                    <div class="excel-cell formula" id="cell-a4">=SUM(A1:A3)</div>
+                                    <div class="excel-cell formula" id="cell-b4">=SUM(B1:B3)</div>
+                                    <div class="excel-cell formula" id="cell-c4">=SUM(C1:C3)</div>
+                                    <div class="excel-cell formula" id="cell-d4">=SUM(D1:D3)</div>
+                                    <div class="excel-cell formula" id="cell-e4">=SUM(E1:E3)</div>
+                                </div>
+                                <div class="mt-4">
+                                    <p class="text-gray-700"><i class="fas fa-info-circle mr-2 text-blue-500"></i> Click on any formula cell to see how it works!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Practice Section -->
+    <section id="practice" class="py-16 bg-gradient-to-r from-blue-50 to-indigo-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">Practice Excel Formulas</h2>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Try our interactive Excel simulator to practice formulas in real-time</p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl p-6 max-w-4xl mx-auto">
+                <div class="flex flex-wrap gap-4 mb-6">
+                    <button class="px-4 py-2 bg-gray-200 rounded-lg active-tab" data-tab="basic">Basic Formulas</button>
+                    <button class="px-4 py-2 bg-gray-100 rounded-lg" data-tab="lookup">Lookup Formulas</button>
+                    <button class="px-4 py-2 bg-gray-100 rounded-lg" data-tab="logical">Logical Formulas</button>
+                </div>
+                
+                <div id="practice-content" class="overflow-x-auto">
+                    <!-- Basic Practice -->
+                    <div id="basic-practice" class="tab-content">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Calculate Total Sales</h3>
+                        <p class="text-gray-700 mb-6">Complete the formulas to calculate the total for each product and the grand total.</p>
+                        
+                        <div class="excel-grid">
+                            <div class="excel-header"></div>
+                            <div class="excel-header">Product</div>
+                            <div class="excel-header">Price</div>
+                            <div class="excel-header">Quantity</div>
+                            <div class="excel-header">Total</div>
+                            <div class="excel-header">1</div>
+                            <div class="excel-cell">Laptop</div>
+                            <div class="excel-cell" contenteditable="true">999</div>
+                            <div class="excel-cell" contenteditable="true">5</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=B2*C2</div>
+                            <div class="excel-header">2</div>
+                            <div class="excel-cell">Mouse</div>
+                            <div class="excel-cell" contenteditable="true">25</div>
+                            <div class="excel-cell" contenteditable="true">20</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=B3*C3</div>
+                            <div class="excel-header">3</div>
+                            <div class="excel-cell">Keyboard</div>
+                            <div class="excel-cell" contenteditable="true">75</div>
+                            <div class="excel-cell" contenteditable="true">15</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=B4*C4</div>
+                            <div class="excel-header">4</div>
+                            <div class="excel-header"></div>
+                            <div class="excel-header"></div>
+                            <div class="excel-header">Total:</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=SUM(D2:D4)</div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gray-800 text-white rounded-lg">
+                            <div class="flex items-center">
+                                <div class="mr-3">
+                                    <i class="fas fa-terminal text-green-400"></i>
+                                </div>
+                                <div class="font-mono">
+                                    <span class="text-green-400">Formula:</span> =SUM(D2:D4) 
+                                    <span class="text-gray-400 ml-4">// Calculates total sales</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lookup Practice -->
+                    <div id="lookup-practice" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Find Product Information</h3>
+                        <p class="text-gray-700 mb-6">Use VLOOKUP to find product details based on product ID.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-2">Product Database</h4>
+                                <div class="excel-grid">
+                                    <div class="excel-header">ID</div>
+                                    <div class="excel-header">Product</div>
+                                    <div class="excel-header">Category</div>
+                                    <div class="excel-header">Price</div>
+                                    <div class="excel-cell">P101</div>
+                                    <div class="excel-cell">Laptop</div>
+                                    <div class="excel-cell">Electronics</div>
+                                    <div class="excel-cell">999</div>
+                                    <div class="excel-cell">P102</div>
+                                    <div class="excel-cell">Mouse</div>
+                                    <div class="excel-cell">Electronics</div>
+                                    <div class="excel-cell">25</div>
+                                    <div class="excel-cell">P103</div>
+                                    <div class="excel-cell">Keyboard</div>
+                                    <div class="excel-cell">Electronics</div>
+                                    <div class="excel-cell">75</div>
+                                    <div class="excel-cell">P201</div>
+                                    <div class="excel-cell">Notebook</div>
+                                    <div class="excel-cell">Stationery</div>
+                                    <div class="excel-cell">5</div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 class="font-medium text-gray-900 mb-2">Lookup Section</h4>
+                                <div class="mb-4">
+                                    <label class="block text-gray-700 mb-2">Enter Product ID:</label>
+                                    <input type="text" id="product-id" class="w-full px-4 py-2 border border-gray-300 rounded-lg" placeholder="e.g., P101">
+                                </div>
+                                
+                                <div class="excel-grid">
+                                    <div class="excel-header">Product</div>
+                                    <div class="excel-cell" id="lookup-product">-</div>
+                                    <div class="excel-header">Category</div>
+                                    <div class="excel-cell" id="lookup-category">-</div>
+                                    <div class="excel-header">Price</div>
+                                    <div class="excel-cell" id="lookup-price">-</div>
+                                </div>
+                                
+                                <div class="mt-4">
+                                    <p class="text-gray-700 mb-2">VLOOKUP Formula Used:</p>
+                                    <code class="bg-gray-800 text-green-400 p-3 rounded-lg block font-mono text-sm">
+                                        =VLOOKUP($A$10, $A$2:$D$5, 2, FALSE)
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Logical Practice -->
+                    <div id="logical-practice" class="tab-content hidden">
+                        <h3 class="text-xl font-bold text-gray-900 mb-4">Apply Conditional Logic</h3>
+                        <p class="text-gray-700 mb-6">Use IF function to determine if sales targets were met.</p>
+                        
+                        <div class="excel-grid">
+                            <div class="excel-header">Product</div>
+                            <div class="excel-header">Actual Sales</div>
+                            <div class="excel-header">Target</div>
+                            <div class="excel-header">Status</div>
+                            <div class="excel-cell">Laptop</div>
+                            <div class="excel-cell" contenteditable="true">4500</div>
+                            <div class="excel-cell">5000</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=IF(B2>=C2, "Achieved", "Not Achieved")</div>
+                            <div class="excel-cell">Mouse</div>
+                            <div class="excel-cell" contenteditable="true">600</div>
+                            <div class="excel-cell">500</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=IF(B3>=C3, "Achieved", "Not Achieved")</div>
+                            <div class="excel-cell">Keyboard</div>
+                            <div class="excel-cell" contenteditable="true">900</div>
+                            <div class="excel-cell">1000</div>
+                            <div class="excel-cell formula editable" contenteditable="true">=IF(B4>=C4, "Achieved", "Not Achieved")</div>
+                        </div>
+                        
+                        <div class="mt-6 p-4 bg-gray-800 text-white rounded-lg">
+                            <div class="flex items-center">
+                                <div class="mr-3">
+                                    <i class="fas fa-terminal text-green-400"></i>
+                                </div>
+                                <div class="font-mono">
+                                    <span class="text-green-400">Formula:</span> =IF(B2>=C2, "Achieved", "Not Achieved")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <button class="bg-excel hover:bg-[#1a5d38] text-white px-6 py-3 rounded-lg font-medium transition duration-200">
+                        Check My Answers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-16 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900">Test Your Knowledge</h2>
+                <p class="mt-4 text-gray-600">Answer these questions to check your understanding of Excel formulas</p>
+            </div>
+            
+            <div id="quiz-container">
+                <!-- Question 1 -->
+                <div class="quiz-question bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Question 1: What does the SUM function do?</h3>
+                    <div class="space-y-3">
+                        <div class="quiz-option" data-option="a">
+                            <div class="flex items-start">
+                                <div class="mr-3">A.</div>
+                                <div>Finds the largest number in a range</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="b">
+                            <div class="flex items-start">
+                                <div class="mr-3">B.</div>
+                                <div>Adds all numbers in a range of cells</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="c">
+                            <div class="flex items-start">
+                                <div class="mr-3">C.</div>
+                                <div>Counts the number of cells that contain numbers</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="d">
+                            <div class="flex items-start">
+                                <div class="mr-3">D.</div>
+                                <div>Calculates the average of numbers</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-1" class="mt-4 hidden"></div>
+                </div>
+                
+                <!-- Question 2 -->
+                <div class="quiz-question bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Question 2: Which function would you use to look up a value vertically in a table?</h3>
+                    <div class="space-y-3">
+                        <div class="quiz-option" data-option="a">
+                            <div class="flex items-start">
+                                <div class="mr-3">A.</div>
+                                <div>VLOOKUP</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="b">
+                            <div class="flex items-start">
+                                <div class="mr-3">B.</div>
+                                <div>HLOOKUP</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="c">
+                            <div class="flex items-start">
+                                <div class="mr-3">C.</div>
+                                <div>INDEX/MATCH</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="d">
+                            <div class="flex items-start">
+                                <div class="mr-3">D.</div>
+                                <div>All of the above</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-2" class="mt-4 hidden"></div>
+                </div>
+                
+                <!-- Question 3 -->
+                <div class="quiz-question bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4">Question 3: What does this formula do: =IF(A1>10, "High", "Low")?</h3>
+                    <div class="space-y-3">
+                        <div class="quiz-option" data-option="a">
+                            <div class="flex items-start">
+                                <div class="mr-3">A.</div>
+                                <div>Displays "High" if A1 is greater than 10, otherwise "Low"</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="b">
+                            <div class="flex items-start">
+                                <div class="mr-3">B.</div>
+                                <div>Adds 10 to the value in A1 if it's greater than "High"</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="c">
+                            <div class="flex items-start">
+                                <div class="mr-3">C.</div>
+                                <div>Changes the cell color to red if A1 is greater than 10</div>
+                            </div>
+                        </div>
+                        <div class="quiz-option" data-option="d">
+                            <div class="flex items-start">
+                                <div class="mr-3">D.</div>
+                                <div>Creates a chart showing "High" and "Low" values</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-3" class="mt-4 hidden"></div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button id="submit-quiz" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-lg font-medium text-lg transition duration-200">
+                        Submit Answers
+                    </button>
+                    <div id="quiz-result" class="mt-6 hidden"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-excel to-[#10442a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Master Excel Formulas Today!</h2>
+            <p class="text-blue-100 text-lg max-w-2xl mx-auto mb-8">Start learning with our free, interactive platform. No sign-up required!</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="#learn" class="bg-white text-excel hover:bg-gray-100 px-8 py-3 rounded-lg font-bold text-lg transition duration-200 shadow-lg">
+                    Start Learning Now
+                </a>
+                <a href="#practice" class="bg-transparent border-2 border-white text-white hover:bg-white/10 px-8 py-3 rounded-lg font-bold text-lg transition duration-200">
+                    Practice Formulas
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center mb-6">
+                        <div class="excel-icon w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                            <i class="fas fa-table"></i>
+                        </div>
+                        <span class="ml-3 text-xl font-bold text-white">Excel Formula Academy</span>
+                    </div>
+                    <p class="mb-6">Free, comprehensive Excel formula education for everyone. Learn at your own pace with interactive examples.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Formula Categories</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition">Math & Trig</a></li>
+                        <li><a href="#" class="hover:text-white transition">Lookup & Reference</a></li>
+                        <li><a href="#" class="hover:text-white transition">Logical Functions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Text Functions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Date & Time</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Resources</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="hover:text-white transition">Formula Cheat Sheets</a></li>
+                        <li><a href="#" class="hover:text-white transition">Video Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition">Practice Workbooks</a></li>
+                        <li><a href="#" class="hover:text-white transition">Formula Builder</a></li>
+                        <li><a href="#" class="hover:text-white transition">Community Forum</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-6">Stay Updated</h3>
+                    <p class="mb-4">Get new formula tutorials and Excel tips delivered to your inbox.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="px-4 py-2 w-full rounded-l-lg text-gray-800">
+                        <button class="bg-excel text-white px-4 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p>© 2025 Excel Formula Academy. Completely free learning platform. No registration required.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for interactivity -->
+    <script>
+        // Formula data with detailed explanations
+        const formulaData = {
+            math: [
+                {
+                    name: "SUM",
+                    syntax: "=SUM(number1, [number2], ...)",
+                    description: "Adds all numbers in a range of cells.",
+                    steps: [
+                        "1. Select the cell where you want the sum to appear",
+                        "2. Type =SUM(",
+                        "3. Select the range of cells you want to add (e.g., A1:A10)",
+                        "4. Close the parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Calculating total sales or expenses",
+                        "Adding values across multiple rows or columns",
+                        "Creating summary reports with totals"
+                    ],
+                    example: "=SUM(A1:A10)",
+                    result: "450"
+                },
+                {
+                    name: "AVERAGE",
+                    syntax: "=AVERAGE(number1, [number2], ...)",
+                    description: "Calculates the average (arithmetic mean) of the given numbers.",
+                    steps: [
+                        "1. Select the cell for the average result",
+                        "2. Type =AVERAGE(",
+                        "3. Select the range of numbers to average",
+                        "4. Close the parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Finding average test scores",
+                        "Calculating average monthly sales",
+                        "Determining mean values in datasets"
+                    ],
+                    example: "=AVERAGE(B1:B10)",
+                    result: "45"
+                },
+                {
+                    name: "MIN",
+                    syntax: "=MIN(number1, [number2], ...)",
+                    description: "Returns the smallest number in a set of values.",
+                    steps: [
+                        "1. Select the cell for the minimum value",
+                        "2. Type =MIN(",
+                        "3. Select the range of numbers to evaluate",
+                        "4. Close the parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Finding the lowest price in a list",
+                        "Identifying minimum scores in assessments",
+                        "Locating the earliest date in a dataset"
+                    ],
+                    example: "=MIN(C1:C10)",
+                    result: "10"
+                },
+                {
+                    name: "MAX",
+                    syntax: "=MAX(number1, [number2], ...)",
+                    description: "Returns the largest number in a set of values.",
+                    steps: [
+                        "1. Select the cell for the maximum value",
+                        "2. Type =MAX(",
+                        "3. Select the range of numbers to evaluate",
+                        "4. Close the parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Finding the highest sales figure",
+                        "Identifying top scores in exams",
+                        "Locating the latest date in a dataset"
+                    ],
+                    example: "=MAX(D1:D10)",
+                    result: "100"
+                },
+                {
+                    name: "ROUND",
+                    syntax: "=ROUND(number, num_digits)",
+                    description: "Rounds a number to a specified number of digits.",
+                    steps: [
+                        "1. Select the cell for the rounded number",
+                        "2. Type =ROUND(",
+                        "3. Enter the number to round or cell reference",
+                        "4. Enter the number of digits to round to",
+                        "5. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Rounding currency values to two decimal places",
+                        "Simplifying large numbers for reporting",
+                        "Standardizing numerical outputs"
+                    ],
+                    example: "=ROUND(3.14159, 2)",
+                    result: "3.14"
+                }
+            ],
+            lookup: [
+                {
+                    name: "VLOOKUP",
+                    syntax: "=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])",
+                    description: "Looks for a value in the leftmost column of a table and returns a value in the same row from a column you specify.",
+                    steps: [
+                        "1. Select the cell for the lookup result",
+                        "2. Type =VLOOKUP(",
+                        "3. Enter the value to look up (e.g., product ID)",
+                        "4. Select the table range (e.g., A2:D10)",
+                        "5. Enter the column index number (e.g., 3 for the 3rd column)",
+                        "6. Enter FALSE for exact match or TRUE for approximate",
+                        "7. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Finding product details by ID",
+                        "Looking up employee information",
+                        "Retrieving pricing from a catalog"
+                    ],
+                    example: '=VLOOKUP("Apple", A2:B10, 2, FALSE)',
+                    result: "Red"
+                },
+                {
+                    name: "HLOOKUP",
+                    syntax: "=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])",
+                    description: "Looks for a value in the top row of a table and returns a value in the same column from a row you specify.",
+                    steps: [
+                        "1. Select the cell for the lookup result",
+                        "2. Type =HLOOKUP(",
+                        "3. Enter the value to look up",
+                        "4. Select the table range",
+                        "5. Enter the row index number",
+                        "6. Enter FALSE for exact match or TRUE for approximate",
+                        "7. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Finding values in horizontally organized data",
+                        "Looking up quarterly results",
+                        "Retrieving data from time-series tables"
+                    ],
+                    example: '=HLOOKUP("Sales", A1:D4, 3, FALSE)',
+                    result: "15000"
+                },
+                {
+                    name: "INDEX/MATCH",
+                    syntax: "=INDEX(return_range, MATCH(lookup_value, lookup_range, 0))",
+                    description: "A more flexible and powerful alternative to VLOOKUP that can look left and right.",
+                    steps: [
+                        "1. Select the cell for the result",
+                        "2. Type =INDEX(",
+                        "3. Select the column with the return values",
+                        "4. Type a comma, then MATCH(",
+                        "5. Enter the lookup value",
+                        "6. Select the lookup column range",
+                        "7. Type ', 0)' for exact match and close both parentheses"
+                    ],
+                    useCases: [
+                        "Looking up values to the left of the lookup column",
+                        "More robust alternative to VLOOKUP",
+                        "Handling dynamic data ranges"
+                    ],
+                    example: "=INDEX(C2:C10, MATCH(\"Product A\", A2:A10, 0))",
+                    result: "25"
+                },
+                {
+                    name: "XLOOKUP",
+                    syntax: "=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])",
+                    description: "Modern replacement for VLOOKUP with more capabilities and simpler syntax.",
+                    steps: [
+                        "1. Select the cell for the result",
+                        "2. Type =XLOOKUP(",
+                        "3. Enter the lookup value",
+                        "4. Select the lookup array (column with lookup values)",
+                        "5. Select the return array (column with results)",
+                        "6. Optionally add not found message, match mode, search mode",
+                        "7. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Modern Excel function replacing VLOOKUP",
+                        "Simpler syntax with more features",
+                        "Looking up values in any direction"
+                    ],
+                    example: '=XLOOKUP("Product B", A2:A10, C2:C10)',
+                    result: "30"
+                }
+            ],
+            logical: [
+                {
+                    name: "IF",
+                    syntax: "=IF(logical_test, value_if_true, [value_if_false])",
+                    description: "Tests a condition and returns one value if TRUE, another if FALSE.",
+                    steps: [
+                        "1. Select the cell for the conditional result",
+                        "2. Type =IF(",
+                        "3. Enter the logical test (e.g., A1>10)",
+                        "4. Enter the value if true (e.g., \"High\")",
+                        "5. Enter the value if false (e.g., \"Low\")",
+                        "6. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Creating pass/fail indicators",
+                        "Categorizing data (e.g., high/medium/low)",
+                        "Conditional formatting logic"
+                    ],
+                    example: "=IF(A1>10, \"High\", \"Low\")",
+                    result: "High"
+                },
+              {
+                    name: "AND",
+                    syntax: "=AND(logical1, [logical2], ...)",
+                    description: "Returns TRUE if all arguments are TRUE.",
+                    steps: [
+                        "1. Select the cell for the logical result",
+                        "2. Type =AND(",
+                        "3. Enter the first logical condition",
+                        "4. Add more conditions separated by commas",
+                        "5. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Checking multiple conditions are met",
+                        "Validating data entries",
+                        "Complex conditional logic with IF"
+                    ],
+                    example: "=AND(A1>10, B1<20)",
+                    result: "TRUE"
+                },
+                {
+                    name: "OR",
+                    syntax: "=OR(logical1, [logical2], ...)",
+                    description: "Returns TRUE if any argument is TRUE.",
+                    steps: [
+                        "1. Select the cell for the logical result",
+                        "2. Type =OR(",
+                        "3. Enter the first logical condition",
+                        "4. Add more conditions separated by commas",
+                        "5. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Checking if any condition is met",
+                        "Alternative validation logic",
+                        "Combining with IF for flexible conditions"
+                    ],
+                    example: "=OR(A1>10, B1<5)",
+                    result: "TRUE"
+                },
+                {
+                    name: "NOT",
+                    syntax: "=NOT(logical)",
+                    description: "Reverses the logic of its argument.",
+                    steps: [
+                        "1. Select the cell for the reversed logic",
+                        "2. Type =NOT(",
+                        "3. Enter the logical expression to reverse",
+                        "4. Close parenthesis and press Enter"
+                    ],
+                    useCases: [
+                        "Reversing TRUE/FALSE results",
+                        "Creating exclusion conditions",
+                        "Simplifying complex logical expressions"
+                    ],
+                    example: "=NOT(A1>10)",
+                    result: "FALSE"
+                }
+            ]
+        };
+
+        const categoryNames = {
+            math: "Math & Trig Formulas",
+            lookup: "Lookup & Reference Formulas",
+            logical: "Logical Functions",
+            text: "Text Functions",
+            datetime: "Date & Time Functions",
+            statistical: "Statistical Functions"
+        };
+
+        // DOM Elements
+        const categoryCards = document.querySelectorAll('.category-card');
+        const detailedLearning = document.getElementById('detailed-learning');
+        const formulaList = document.getElementById('formula-list');
+        const learningTitle = document.getElementById('learning-title');
+        const formulaName = document.getElementById('formula-name');
+        const formulaDesc = document.getElementById('formula-desc');
+        const formulaSyntax = document.getElementById('formula-syntax');
+        const stepByStep = document.getElementById('step-by-step');
+        const useCases = document.getElementById('use-cases');
+        const backToCategories = document.getElementById('back-to-categories');
+        const learningProgress = document.getElementById('learning-progress');
+
+        // Practice section elements
+        const tabButtons = document.querySelectorAll('[data-tab]');
+        const practiceContent = document.getElementById('practice-content');
+        const productIdInput = document.getElementById('product-id');
+        const lookupProduct = document.getElementById('lookup-product');
+        const lookupCategory = document.getElementById('lookup-category');
+        const lookupPrice = document.getElementById('lookup-price');
+
+        // Quiz elements
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const submitQuiz = document.getElementById('submit-quiz');
+        const quizResult = document.getElementById('quiz-result');
+
+        // Event Listeners
+        categoryCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const category = card.getAttribute('data-category');
+                showFormulaDetails(category);
+                
+                // Update progress bar
+                if (category === 'math') {
+                    learningProgress.style.width = '33%';
+                } else if (category === 'lookup' || category === 'logical') {
+                    learningProgress.style.width = '66%';
+                } else {
+                    learningProgress.style.width = '100%';
+                }
+            });
+        });
+
+        backToCategories.addEventListener('click', () => {
+            detailedLearning.classList.add('hidden');
+            document.getElementById('learn').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Tab functionality for practice section
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active tab
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active-tab', 'bg-gray-200');
+                    btn.classList.add('bg-gray-100');
+                });
+                button.classList.add('active-tab', 'bg-gray-200');
+                button.classList.remove('bg-gray-100');
+                
+                // Show correct content
+                const tab = button.getAttribute('data-tab');
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(`${tab}-practice`).classList.remove('hidden');
+            });
+        });
+
+        // Product lookup functionality
+        productIdInput.addEventListener('input', () => {
+            const productId = productIdInput.value.trim();
+            const productDb = [
+                {id: 'P101', product: 'Laptop', category: 'Electronics', price: '999'},
+                {id: 'P102', product: 'Mouse', category: 'Electronics', price: '25'},
+                {id: 'P103', product: 'Keyboard', category: 'Electronics', price: '75'},
+                {id: 'P201', product: 'Notebook', category: 'Stationery', price: '5'}
+            ];
+            
+            const product = productDb.find(p => p.id === productId);
+            if (product) {
+                lookupProduct.textContent = product.product;
+                lookupCategory.textContent = product.category;
+                lookupPrice.textContent = `$${product.price}`;
+            } else if (productId) {
+                lookupProduct.textContent = 'Not found';
+                lookupCategory.textContent = 'Not found';
+                lookupPrice.textContent = 'Not found';
+            } else {
+                lookupProduct.textContent = '-';
+                lookupCategory.textContent = '-';
+                lookupPrice.textContent = '-';
+            }
+        });
+
+        // Quiz functionality
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove selected class from siblings
+                const parent = option.parentElement;
+                parent.querySelectorAll('.quiz-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                option.classList.add('selected');
+            });
+        });
+
+        submitQuiz.addEventListener('click', () => {
+            let score = 0;
+            const totalQuestions = 3;
+            
+            // Question 1
+            const q1Selected = document.querySelector('#quiz-container .quiz-question:nth-child(1) .quiz-option.selected');
+            const feedback1 = document.getElementById('feedback-1');
+            if (q1Selected && q1Selected.getAttribute('data-option') === 'b') {
+                score++;
+                feedback1.innerHTML = '<div class="text-green-600"><i class="fas fa-check-circle mr-2"></i>Correct! The SUM function adds all numbers in a range.</div>';
+                feedback1.classList.remove('hidden');
+                q1Selected.classList.add('correct');
+            } else {
+                feedback1.innerHTML = '<div class="text-red-600"><i class="fas fa-times-circle mr-2"></i>Incorrect. The SUM function adds all numbers in a range.</div>';
+                feedback1.classList.remove('hidden');
+                if (q1Selected) q1Selected.classList.add('incorrect');
+                // Highlight correct answer
+                document.querySelector('#quiz-container .quiz-question:nth-child(1) .quiz-option[data-option="b"]').classList.add('correct');
+            }
+            
+            // Question 2
+            const q2Selected = document.querySelector('#quiz-container .quiz-question:nth-child(2) .quiz-option.selected');
+            const feedback2 = document.getElementById('feedback-2');
+            if (q2Selected && q2Selected.getAttribute('data-option') === 'd') {
+                score++;
+                feedback2.innerHTML = '<div class="text-green-600"><i class="fas fa-check-circle mr-2"></i>Correct! All these functions can be used for vertical lookups.</div>';
+                feedback2.classList.remove('hidden');
+                q2Selected.classList.add('correct');
+            } else {
+                feedback2.innerHTML = '<div class="text-red-600"><i class="fas fa-times-circle mr-2"></i>Incorrect. VLOOKUP, HLOOKUP, and INDEX/MATCH can all be used for lookups.</div>';
+                feedback2.classList.remove('hidden');
+                if (q2Selected) q2Selected.classList.add('incorrect');
+                document.querySelector('#quiz-container .quiz-question:nth-child(2) .quiz-option[data-option="d"]').classList.add('correct');
+            }
+            
+            // Question 3
+            const q3Selected = document.querySelector('#quiz-container .quiz-question:nth-child(3) .quiz-option.selected');
+            const feedback3 = document.getElementById('feedback-3');
+            if (q3Selected && q3Selected.getAttribute('data-option') === 'a') {
+                score++;
+                feedback3.innerHTML = '<div class="text-green-600"><i class="fas fa-check-circle mr-2"></i>Correct! The IF function displays "High" if A1>10, otherwise "Low".</div>';
+                feedback3.classList.remove('hidden');
+                q3Selected.classList.add('correct');
+            } else {
+                feedback3.innerHTML = '<div class="text-red-600"><i class="fas fa-times-circle mr-2"></i>Incorrect. The IF function displays "High" if A1>10, otherwise "Low".</div>';
+                feedback3.classList.remove('hidden');
+                if (q3Selected) q3Selected.classList.add('incorrect');
+                document.querySelector('#quiz-container .quiz-question:nth-child(3) .quiz-option[data-option="a"]').classList.add('correct');
+            }
+            
+            // Show result
+            const percentage = Math.round((score / totalQuestions) * 100);
+            quizResult.innerHTML = `
+                <div class="p-4 rounded-lg ${percentage >= 70 ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800'}">
+                    <h3 class="font-bold text-lg">Your Score: ${score}/${totalQuestions} (${percentage}%)</h3>
+                    <p class="mt-2">${percentage >= 70 ? 'Great job! You understand Excel formulas well.' : 'Keep practicing! Review the correct answers to improve.'}</p>
+                </div>
+            `;
+            quizResult.classList.remove('hidden');
+        });
+
+        // Show formula details
+        function showFormulaDetails(category) {
+            learningTitle.textContent = categoryNames[category];
+            formulaList.innerHTML = '';
+            
+            // Populate formula list
+            formulaData[category].forEach((formula, index) => {
+                const formulaItem = document.createElement('div');
+                formulaItem.className = 'bg-excelLight rounded-xl p-4 border border-excel cursor-pointer hover:bg-opacity-50 transition';
+                formulaItem.innerHTML = `
+                    <h3 class="text-lg font-bold text-excel">${formula.name}</h3>
+                    <p class="text-gray-700 mt-1">${formula.description}</p>
+                `;
+                
+                formulaItem.addEventListener('click', () => {
+                    // Update formula details
+                    formulaName.textContent = `${formula.name} Function`;
+                    formulaDesc.textContent = formula.description;
+                    formulaSyntax.textContent = formula.syntax;
+                    
+                    // Update steps
+                    stepByStep.innerHTML = '';
+                    formula.steps.forEach(step => {
+                        const stepCard = document.createElement('div');
+                        stepCard.className = 'step-card flex';
+                        stepCard.innerHTML = `
+                            <div class="step-number">1</div>
+                            <div>${step.substring(2)}</div>
+                        `;
+                        stepByStep.appendChild(stepCard);
+                        
+                        // Update step number
+                        const stepNum = stepCard.querySelector('.step-number');
+                        stepNum.textContent = step.substring(0, 1);
+                    });
+                    
+                    // Update use cases
+                    useCases.innerHTML = '';
+                    formula.useCases.forEach(useCase => {
+                        const li = document.createElement('li');
+                        li.textContent = useCase;
+                        useCases.appendChild(li);
+                    });
+                });
+                
+                formulaList.appendChild(formulaItem);
+                
+                // Select first formula by default
+                if (index === 0) {
+                    formulaName.textContent = `${formula.name} Function`;
+                    formulaDesc.textContent = formula.description;
+                    formulaSyntax.textContent = formula.syntax;
+                    
+                    // Update steps
+                    stepByStep.innerHTML = '';
+                    formula.steps.forEach(step => {
+                        const stepCard = document.createElement('div');
+                        stepCard.className = 'step-card flex';
+                        stepCard.innerHTML = `
+                            <div class="step-number">1</div>
+                            <div>${step.substring(2)}</div>
+                        `;
+                        stepByStep.appendChild(stepCard);
+                        
+                        // Update step number
+                        const stepNum = stepCard.querySelector('.step-number');
+                        stepNum.textContent = step.substring(0, 1);
+                    });
+                    
+                    // Update use cases
+                    useCases.innerHTML = '';
+                    formula.useCases.forEach(useCase => {
+                        const li = document.createElement('li');
+                        li.textContent = useCase;
+                        useCases.appendChild(li);
+                    });
+                }
+            });
+            
+            detailedLearning.classList.remove('hidden');
+            detailedLearning.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize learning progress
+        learningProgress.style.width = '0%';
+    </script>
+</body>
+</html>
+              
